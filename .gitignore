@@ -1,0 +1,50 @@
+
+# Maven build output
+target/
+
+# Eclipse generated files
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# TestNG generated output
+test-output/
+
+# Automation execution output
+reports/
+screenshots/
+logs/
+*.log
+
+# Compiled Java files
+*.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config-local.properties
+secrets.properties
+credentials.properties
+
+# Private keys
+*.pem
+*.key
+
+# Database exports
+*.sql
+*.dump
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+~$*
