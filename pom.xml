@@ -13,7 +13,16 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
+
+    <maven.compiler.release>17</maven.compiler.release>
+
+    <project.build.sourceEncoding>
+        UTF-8
+    </project.build.sourceEncoding>
+
+    <suiteXmlFile>testng.xml</suiteXmlFile>
+
+</properties>
 
     <dependencies>
         <!-- Selenium WebDriver -->
@@ -61,7 +70,7 @@
                 <version>3.5.3</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        ${suiteXmlFile}
                     </suiteXmlFiles>
                 </configuration>
             </plugin>

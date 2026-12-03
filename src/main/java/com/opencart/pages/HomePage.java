@@ -1,0 +1,92 @@
+
+package com.opencart.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class HomePage extends BasePage {
+
+    // Locators
+
+    private final By myAccountLink =
+            By.xpath("//a[normalize-space()='My Account']");
+
+    private final By loginLink =
+            By.linkText("Login");
+
+    private final By registerLink =
+            By.linkText("Register");
+
+    private final By searchInput =
+            By.name("search");
+
+    private final By searchButton =
+            By.cssSelector("#search button");
+
+    // Constructor
+
+    public HomePage(WebDriver driver) {
+
+        super(driver);
+    }
+
+    // Verify home page
+
+    public boolean isHomePageDisplayed() {
+
+        return isElementDisplayed(myAccountLink)
+                && isElementDisplayed(searchInput);
+    }
+
+    // Click My Account
+
+    public void clickMyAccount() {
+
+        clickElement(myAccountLink);
+    }
+
+    // Navigate to Login page
+
+    public LoginPage navigateToLoginPage() {
+
+        clickMyAccount();
+
+        clickElement(loginLink);
+
+        return new LoginPage(driver);
+    }
+
+    // Navigate to Registration page
+
+    public RegistrationPage navigateToRegistrationPage() {
+
+        clickMyAccount();
+
+        clickElement(registerLink);
+
+        return new RegistrationPage(driver);
+    }
+
+    // Enter product name
+
+    public void enterSearchText(String productName) {
+
+        enterText(searchInput, productName);
+    }
+
+    // Click Search button
+
+    public void clickSearchButton() {
+
+        clickElement(searchButton);
+    }
+
+    // Search for a product
+
+    public void searchProduct(String productName) {
+
+        enterSearchText(productName);
+
+        clickSearchButton();
+    }
+}

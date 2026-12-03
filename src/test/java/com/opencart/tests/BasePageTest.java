@@ -24,7 +24,10 @@ public class BasePageTest extends BaseTest {
         }
     }
 
-    @Test
+    @Test(groups = {
+    	    "regression",
+    	    "framework"
+    	})
     public void verifyBasePageMethods() {
 
         SamplePage page = new SamplePage(getDriver());

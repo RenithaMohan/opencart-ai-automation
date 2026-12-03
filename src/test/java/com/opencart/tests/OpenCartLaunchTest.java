@@ -9,7 +9,12 @@ import com.opencart.utils.ConfigReader;
 
 public class OpenCartLaunchTest extends BaseTest {
 
-    @Test
+    @Test(groups = {
+    	    "smoke",
+    	    "sanity",
+    	    "regression",
+    	    "framework"
+    	})
     public void verifyOpenCartHomePage() {
 
         String actualTitle = getDriver().getTitle();

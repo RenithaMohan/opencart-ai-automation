@@ -21,6 +21,10 @@ import com.opencart.utils.ActionsUtils;
 import com.opencart.utils.WindowUtils;
 import com.opencart.utils.AlertUtils;
 
+@Test(groups = {
+	    "regression",
+	    "framework"
+	})
 public class UtilityValidationTest extends BaseTest {
 
     // Open local HTML test fixture

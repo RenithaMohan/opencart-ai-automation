@@ -1,4 +1,3 @@
-
 package com.opencart.base;
 
 import java.time.Duration;
@@ -17,28 +16,27 @@ public class BaseTest {
 
     @Parameters("browser")
     @BeforeMethod(alwaysRun = true)
-    public void setup(
-            @Optional("") String browser) {
+    public void setup(@Optional("") String browser) {
 
         if (browser.isBlank()) {
 
-            browser = ConfigReader.getProperty("browser");
+            browser =
+                ConfigReader.getProperty("browser");
         }
 
         DriverFactory.initDriver(browser);
 
-        getDriver().manage().timeouts().pageLoadTimeout(
-            Duration.ofSeconds(
-                ConfigReader.getIntProperty("pageLoadTimeout")
-            )
-        );
+        getDriver().manage().timeouts()
+            .pageLoadTimeout(
+                Duration.ofSeconds(
+                    ConfigReader.getIntProperty(
+                        "pageLoadTimeout"
+                    )
+                )
+            );
 
         getDriver().get(
             ConfigReader.getProperty("baseUrl")
-        );
-
-        System.out.println(
-            "Browser launched: " + browser
         );
     }
 
@@ -51,9 +49,5 @@ public class BaseTest {
     public void tearDown() {
 
         DriverFactory.quitDriver();
-
-        System.out.println(
-            "Browser closed successfully"
-        );
     }
 }

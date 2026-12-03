@@ -6,7 +6,7 @@
 <suite name="OpenCart Automation Suite"
        parallel="none">
 
-    <test name="Framework Validation Tests">
+    <test name="All Automation Tests">
 
         <classes>
 
@@ -21,6 +21,8 @@
             <class name="com.opencart.tests.ExcelValidationTest"/>
 
             <class name="com.opencart.tests.DataDrivenValidationTest"/>
+
+            <class name="com.opencart.tests.AssertionValidationTest"/>
 
         </classes>
 
