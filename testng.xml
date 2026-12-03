@@ -2,7 +2,7 @@
 
 <!DOCTYPE suite SYSTEM
     "https://testng.org/testng-1.0.dtd">
-
+    
 <suite name="OpenCart Automation Suite"
        parallel="none">
 
@@ -17,6 +17,10 @@
             <class name="com.opencart.tests.PageObjectValidationTest"/>
 
             <class name="com.opencart.tests.UtilityValidationTest"/>
+
+            <class name="com.opencart.tests.ExcelValidationTest"/>
+
+            <class name="com.opencart.tests.DataDrivenValidationTest"/>
 
         </classes>
 
