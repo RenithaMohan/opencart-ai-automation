@@ -14,14 +14,10 @@ public final class ConfigReader {
     }
 
     static {
-
-        try (FileInputStream input = new FileInputStream(
-                "src/main/resources/config.properties")) {
-
+        try (FileInputStream input = new FileInputStream("src/main/resources/config.properties")) {
             properties.load(input);
-
-        } catch (IOException e) {
-
+        } 
+        catch (IOException e) {
             throw new IllegalStateException(
                 "Unable to load configuration file", e
             );

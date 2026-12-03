@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Selenium Utility Test</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        section {
+            margin-bottom: 25px;
+        }
+
+        #hover-target {
+            background: lightblue;
+            padding: 20px;
+            width: 200px;
+        }
+
+        #hover-target:hover {
+            background: lightgreen;
+        }
+
+        #hover-message {
+            display: none;
+        }
+
+        #hover-target:hover #hover-message {
+            display: block;
+        }
+
+        #bottom-section {
+            margin-top: 1000px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Selenium Utility Validation</h1>
+
+    <section>
+
+        <label for="country">Country:</label>
+
+        <select id="country">
+
+            <option value="">Select Country</option>
+
+            <option value="IN">India</option>
+
+            <option value="US">United States</option>
+
+            <option value="AU">Australia</option>
+
+        </select>
+
+    </section>
+
+    <section>
+
+        <button id="show-alert"
+                onclick="alert('Utility alert test')">
+
+            Show Alert
+
+        </button>
+
+        <button id="show-confirm"
+                onclick="document.getElementById('result').textContent =
+                confirm('Are you sure?') ? 'Accepted' : 'Dismissed'">
+
+            Show Confirmation
+
+        </button>
+
+        <button id="show-prompt"
+                onclick="document.getElementById('result').textContent =
+                prompt('Enter your name')">
+
+            Show Prompt
+
+        </button>
+
+        <p id="result"></p>
+
+    </section>
+
+    <section>
+
+        <div id="hover-target">
+
+            Hover Here
+
+            <span id="hover-message">
+
+                Hover Successful
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <button id="delayed-button"
+                onclick="setTimeout(() => {
+                    document.getElementById('delayed-message')
+                        .textContent = 'Loaded successfully';
+                }, 2000)">
+
+            Load Message
+
+        </button>
+
+        <p id="delayed-message"></p>
+
+    </section>
+
+    <section>
+
+        <a id="new-tab-link"
+           href="about:blank"
+           target="_blank">
+
+            Open New Tab
+
+        </a>
+
+    </section>
+
+    <section id="bottom-section">
+
+        <h2 id="bottom-heading">Bottom of Page</h2>
+
+    </section>
+
+</body>
+
+</html>

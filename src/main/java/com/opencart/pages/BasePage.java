@@ -1,54 +1,47 @@
 
 package com.opencart.pages;
 
-import java.time.Duration;
+import java.util.Objects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.TimeoutException;
 
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import com.opencart.utils.ConfigReader;
+import com.opencart.utils.WaitUtils;
 
 public abstract class BasePage {
 
     protected final WebDriver driver;
-    protected final WebDriverWait wait;
 
     protected BasePage(WebDriver driver) {
 
-        this.driver = driver;
-
-        this.wait = new WebDriverWait(
-            driver,
-            Duration.ofSeconds(
-                ConfigReader.getIntProperty("explicitWait")
-            )
+        this.driver = Objects.requireNonNull(
+            driver, "WebDriver must not be null"
         );
     }
 
     // Wait for element visibility
 
-    protected WebElement waitForElementVisible(By locator) {
+    protected WebElement waitForElementVisible(
+            By locator) {
 
-        return wait.until(
-            ExpectedConditions.visibilityOfElementLocated(locator)
+        return WaitUtils.waitForVisibility(
+            driver, locator
         );
     }
 
-    // Wait for element to be clickable
+    // Wait for clickable element
 
-    protected WebElement waitForElementClickable(By locator) {
+    protected WebElement waitForElementClickable(
+            By locator) {
 
-        return wait.until(
-            ExpectedConditions.elementToBeClickable(locator)
+        return WaitUtils.waitForClickable(
+            driver, locator
         );
     }
 
-    // Click an element
+    // Click element
 
     protected void clickElement(By locator) {
 
@@ -57,11 +50,14 @@ public abstract class BasePage {
 
     // Enter text
 
-    protected void enterText(By locator, String text) {
+    protected void enterText(
+            By locator, String text) {
 
-        WebElement element = waitForElementVisible(locator);
+        WebElement element =
+                waitForElementVisible(locator);
 
         element.clear();
+
         element.sendKeys(text);
     }
 
@@ -69,16 +65,19 @@ public abstract class BasePage {
 
     protected String getElementText(By locator) {
 
-        return waitForElementVisible(locator).getText();
+        return waitForElementVisible(locator)
+                .getText();
     }
 
-    // Check element visibility
+    // Verify element visibility
 
-    protected boolean isElementDisplayed(By locator) {
+    protected boolean isElementDisplayed(
+            By locator) {
 
         try {
 
-            return waitForElementVisible(locator).isDisplayed();
+            return waitForElementVisible(locator)
+                    .isDisplayed();
 
         } catch (TimeoutException e) {
 
@@ -86,7 +85,7 @@ public abstract class BasePage {
         }
     }
 
-    // Retrieve attribute value
+    // Retrieve attribute
 
     protected String getElementAttribute(
             By locator, String attribute) {

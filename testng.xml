@@ -2,14 +2,24 @@
 
 <!DOCTYPE suite SYSTEM
     "https://testng.org/testng-1.0.dtd">
-    
-    <suite name="OpenCart Automation Suite">
-    	<test name="OpenCart Chrome Test">
-       
-        <parameter name="browser" value="chrome"/>
-    		<classes>
-    			<class name = "com.opencart.tests.OpenCartLaunchTest"> </class>
-    			<class name="com.opencart.tests.BasePageTest"/>
-   			 </classes>
-    	</test>
-    </suite>
+
+<suite name="OpenCart Automation Suite"
+       parallel="none">
+
+    <test name="Framework Validation Tests">
+
+        <classes>
+
+            <class name="com.opencart.tests.OpenCartLaunchTest"/>
+
+            <class name="com.opencart.tests.BasePageTest"/>
+
+            <class name="com.opencart.tests.PageObjectValidationTest"/>
+
+            <class name="com.opencart.tests.UtilityValidationTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>
