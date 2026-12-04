@@ -1,59 +1,61 @@
 
 package com.opencart.pages;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.JavascriptExecutor;
 
 public class RegistrationPage extends BasePage {
 
     // Locators
 
     private final By firstNameInput =
-            By.id("input-firstname");
+        By.id("input-firstname");
 
     private final By lastNameInput =
-            By.id("input-lastname");
+        By.id("input-lastname");
 
     private final By emailInput =
-            By.id("input-email");
+        By.id("input-email");
 
     private final By telephoneInput =
-            By.id("input-telephone");
+        By.id("input-telephone");
 
     private final By passwordInput =
-            By.id("input-password");
+        By.id("input-password");
 
     private final By confirmPasswordInput =
-            By.id("input-confirm");
+        By.id("input-confirm");
 
     private final By privacyPolicyCheckbox =
-            By.name("agree");
+        By.name("agree");
 
     private final By continueButton =
-            By.cssSelector(
-                "#content form button[type='submit'], "
-                + "#content form input[type='submit']"
-            );
+        By.cssSelector(
+            "#content form button[type='submit'], "
+            + "#content form input[type='submit']"
+        );
 
     private final By warningMessage =
-            By.cssSelector(".alert-danger");
+        By.cssSelector(".alert-danger");
 
     // Constructor
 
     public RegistrationPage(WebDriver driver) {
-
         super(driver);
     }
 
-    // Verify Registration page
+    // Page validation
 
     public boolean isRegistrationPageDisplayed() {
 
         return isElementDisplayed(firstNameInput)
-                && isElementDisplayed(lastNameInput)
-                && isElementDisplayed(emailInput)
-                && isElementDisplayed(passwordInput);
+            && isElementDisplayed(lastNameInput)
+            && isElementDisplayed(emailInput)
+            && isElementDisplayed(passwordInput);
     }
 
     // Enter first name
@@ -77,14 +79,14 @@ public class RegistrationPage extends BasePage {
         enterText(emailInput, email);
     }
 
-    // Check telephone field availability
+    // Telephone availability
 
     public boolean hasTelephoneField() {
 
-        return !driver.findElements(telephoneInput).isEmpty();
+        return driver.findElements(telephoneInput)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
     }
-
-    // Enter telephone
 
     public void enterTelephone(String telephone) {
 
@@ -98,59 +100,169 @@ public class RegistrationPage extends BasePage {
         enterText(passwordInput, password);
     }
 
-    // Check confirm password field availability
+    // Confirm password availability
 
     public boolean hasConfirmPasswordField() {
 
-        return !driver.findElements(
-            confirmPasswordInput
-        ).isEmpty();
+        return driver.findElements(confirmPasswordInput)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
     }
 
-    // Enter confirm password
+    public void enterConfirmPassword(
+            String confirmPassword) {
 
-    public void enterConfirmPassword(String password) {
-
-        enterText(confirmPasswordInput, password);
+        enterText(
+            confirmPasswordInput,
+            confirmPassword
+        );
     }
 
-    // Accept Privacy Policy
+    // Privacy policy availability
 
-    public void acceptPrivacyPolicy() {
+    public boolean hasPrivacyPolicy() {
+
+        return driver.findElements(privacyPolicyCheckbox)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
+    }
+
+    public void setPrivacyPolicy(boolean accept) {
+
+        if (!hasPrivacyPolicy()) {
+
+            throw new IllegalStateException(
+                "Privacy policy checkbox is unavailable"
+            );
+        }
 
         WebElement checkbox =
-                waitForElementVisible(
-                    privacyPolicyCheckbox
-                );
+            waitForElementVisible(
+                privacyPolicyCheckbox
+            );
 
-        if (!checkbox.isSelected()) {
+        if (checkbox.isSelected() != accept) {
 
             clickElement(privacyPolicyCheckbox);
         }
     }
 
-    // Click Continue
+    public void acceptPrivacyPolicy() {
+
+        setPrivacyPolicy(true);
+    }
+
+    // Submit registration
 
     public void clickContinueButton() {
 
         clickElement(continueButton);
     }
 
-    // Retrieve warning message
+    // Retrieve general warning
 
     public String getWarningMessage() {
 
         return getElementText(warningMessage);
     }
 
-    // Complete registration workflow
+    public boolean isWarningDisplayed() {
 
-    public void registerCustomer(
+        return isElementDisplayed(warningMessage);
+    }
+
+    // Retrieve field-level validation
+
+    public String getFieldError(String fieldName) {
+
+        By errorLocator = By.cssSelector(
+            "#error-" + fieldName
+            + ", #input-" + fieldName
+            + " ~ .text-danger"
+            + ", #input-" + fieldName
+            + " ~ .invalid-feedback"
+        );
+
+        return getElementText(errorLocator);
+    }
+
+    // Retrieve native HTML validation
+
+    public String getBrowserValidationMessage(
+            String fieldName) {
+
+        WebElement field =
+            waitForElementVisible(
+                By.id("input-" + fieldName)
+            );
+
+        JavascriptExecutor js =
+            (JavascriptExecutor) driver;
+
+        Object message = js.executeScript(
+            "return arguments[0].validationMessage;",
+            field
+        );
+
+        return message == null
+                ? ""
+                : message.toString();
+    }
+
+    // Retrieve HTML validity status
+
+    public boolean isBrowserFieldInvalid(
+            String fieldName) {
+
+        WebElement field =
+            waitForElementVisible(
+                By.id("input-" + fieldName)
+            );
+
+        JavascriptExecutor js =
+            (JavascriptExecutor) driver;
+
+        return Boolean.TRUE.equals(
+            js.executeScript(
+                "return !arguments[0].validity.valid;",
+                field
+            )
+        );
+    }
+
+    // Check visible field errors
+
+    public boolean hasVisibleFieldError(
+            String fieldName) {
+
+        By locator = By.cssSelector(
+            "#error-" + fieldName
+            + ", #input-" + fieldName
+            + " ~ .text-danger"
+            + ", #input-" + fieldName
+            + " ~ .invalid-feedback"
+        );
+
+        List<WebElement> errors =
+            driver.findElements(locator);
+
+        return errors.stream()
+                .anyMatch(element ->
+                    element.isDisplayed()
+                    && !element.getText().isBlank()
+                );
+    }
+
+    // Fill registration form
+
+    public void fillRegistrationForm(
             String firstName,
             String lastName,
             String email,
             String telephone,
-            String password) {
+            String password,
+            String confirmPassword,
+            boolean acceptPrivacyPolicy) {
 
         enterFirstName(firstName);
 
@@ -167,11 +279,56 @@ public class RegistrationPage extends BasePage {
 
         if (hasConfirmPasswordField()) {
 
-            enterConfirmPassword(password);
+            enterConfirmPassword(confirmPassword);
         }
 
-        acceptPrivacyPolicy();
+        if (hasPrivacyPolicy()) {
+
+            setPrivacyPolicy(acceptPrivacyPolicy);
+        }
+    }
+
+    // Complete registration
+
+    public void registerCustomer(
+            String firstName,
+            String lastName,
+            String email,
+            String telephone,
+            String password,
+            String confirmPassword,
+            boolean acceptPrivacyPolicy) {
+
+        fillRegistrationForm(
+            firstName,
+            lastName,
+            email,
+            telephone,
+            password,
+            confirmPassword,
+            acceptPrivacyPolicy
+        );
 
         clickContinueButton();
+    }
+
+    // Preserve Day 11 method compatibility
+
+    public void registerCustomer(
+            String firstName,
+            String lastName,
+            String email,
+            String telephone,
+            String password) {
+
+        registerCustomer(
+            firstName,
+            lastName,
+            email,
+            telephone,
+            password,
+            password,
+            true
+        );
     }
 }

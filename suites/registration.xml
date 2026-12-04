@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM
+    "https://testng.org/testng-1.0.dtd">
+
+<suite name="OpenCart Registration Suite"
+       parallel="none">
+
+    <test name="Customer Registration Tests">
+
+        <groups>
+            <run>
+                <include name="registration"/>
+            </run>
+        </groups>
+
+        <classes>
+
+            <class name="com.opencart.tests.RegistrationTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>

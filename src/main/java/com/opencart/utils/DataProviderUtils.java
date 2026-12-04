@@ -1,15 +1,18 @@
 
 package com.opencart.utils;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import org.testng.annotations.DataProvider;
 
 public final class DataProviderUtils {
 
     private static final String TEST_DATA_FILE =
-            "testdata/TestData.xlsx";
+        "testdata/TestData.xlsx";
 
     private DataProviderUtils() {
-        // Prevent object creation
     }
 
     @DataProvider(
@@ -22,6 +25,84 @@ public final class DataProviderUtils {
             TEST_DATA_FILE,
             "RegistrationData"
         );
+    }
+
+    @DataProvider(
+        name = "registrationSmokeData",
+        parallel = false
+    )
+    public static Object[][] getRegistrationSmokeData() {
+
+        return filterRegistrationData(true);
+    }
+
+    @DataProvider(
+        name = "registrationExtendedData",
+        parallel = false
+    )
+    public static Object[][] getRegistrationExtendedData() {
+
+        return filterRegistrationData(false);
+    }
+
+    private static Object[][] filterRegistrationData(
+            boolean smokeOnly) {
+
+        List<Map<String, String>> records =
+            ExcelUtils.getSheetData(
+                TEST_DATA_FILE,
+                "RegistrationData"
+            );
+
+        List<Object[]> selected =
+            new ArrayList<>();
+
+        for (Map<String, String> record : records) {
+
+            String runMode =
+                record.get("RunMode");
+
+            if (runMode == null) {
+
+                throw new IllegalArgumentException(
+                    "RunMode column is missing"
+                );
+            }
+
+            if ("N".equalsIgnoreCase(runMode.trim())) {
+
+                continue;
+            }
+
+            if (!"Y".equalsIgnoreCase(runMode.trim())) {
+
+                throw new IllegalArgumentException(
+                    "Invalid RunMode: " + runMode
+                );
+            }
+
+            boolean isSmokeCase =
+                "TC-REG-001".equals(
+                    record.get("TestCaseID")
+                );
+
+            if (isSmokeCase == smokeOnly) {
+
+                selected.add(
+                    new Object[] { record }
+                );
+            }
+        }
+
+        if (selected.isEmpty()) {
+
+            throw new IllegalStateException(
+                "No enabled registration data "
+                + "for the selected category"
+            );
+        }
+
+        return selected.toArray(new Object[0][]);
     }
 
     @DataProvider(
