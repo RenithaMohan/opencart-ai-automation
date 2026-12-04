@@ -23,6 +23,8 @@
             <class name="com.opencart.tests.DataDrivenValidationTest"/>
 
             <class name="com.opencart.tests.AssertionValidationTest"/>
+            
+            <class name="com.opencart.tests.RegistrationTest"/>
 
         </classes>
 

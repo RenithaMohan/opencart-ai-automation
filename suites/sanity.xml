@@ -19,6 +19,9 @@
             <class name="com.opencart.tests.OpenCartLaunchTest"/>
 
             <class name="com.opencart.tests.PageObjectValidationTest"/>
+            
+            <class name="com.opencart.tests.RegistrationTest"/>
+            
 
         </classes>
 
