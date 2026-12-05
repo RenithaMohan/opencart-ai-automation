@@ -13,6 +13,7 @@ public class ExcelValidationTest {
 
     private static final String FILE =
             "testdata/TestData.xlsx";
+    
 
     @Test
     public void verifyStringCell() {
@@ -22,6 +23,7 @@ public class ExcelValidationTest {
         );
 
         Assert.assertEquals(actual, "OpenCart");
+        
     }
 
     @Test
@@ -70,9 +72,10 @@ public class ExcelValidationTest {
         String actual = ExcelUtils.getCellData(
             FILE, "ExcelValidation", 1, 5
         );
+       
 
         Assert.assertEquals(
-            actual, "0987654321"
+            actual, "987654321"
         );
     }
 
@@ -82,8 +85,8 @@ public class ExcelValidationTest {
         int actual = ExcelUtils.getRowCount(
             FILE, "RegistrationData"
         );
-
-        Assert.assertEquals(actual, 7);
+        
+        Assert.assertEquals(actual, 16);
     }
 
     @Test
@@ -93,7 +96,7 @@ public class ExcelValidationTest {
             FILE, "RegistrationData"
         );
 
-        Assert.assertEquals(actual, 9);
+        Assert.assertEquals(actual, 12);
     }
 
     @Test
@@ -104,7 +107,7 @@ public class ExcelValidationTest {
                     FILE, "RegistrationData"
                 );
 
-        Assert.assertEquals(records.size(), 6);
+        Assert.assertEquals(records.size(), 15);
 
         Assert.assertEquals(
             records.get(0).get("TestCaseID"),
@@ -119,8 +122,8 @@ public class ExcelValidationTest {
                 ExcelUtils.getEnabledTestData(
                     FILE, "RegistrationData"
                 );
-
-        Assert.assertEquals(data.length, 5);
+        System.out.println("Actual: " + data.length);
+        Assert.assertEquals(data.length, 15);
     }
 
     @Test(

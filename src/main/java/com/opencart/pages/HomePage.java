@@ -1,4 +1,3 @@
-
 package com.opencart.pages;
 
 import org.openqa.selenium.By;
@@ -8,8 +7,8 @@ public class HomePage extends BasePage {
 
     // Locators
 
-    private final By myAccountLink =
-            By.xpath("//a[normalize-space()='My Account']");
+	private final By myAccountLink =
+			  By.xpath("//*[@id=\"top\"]/div/div/div[2]/ul/li[2]/div/span/i[2]");
 
     private final By loginLink =
             By.linkText("Login");
@@ -66,6 +65,7 @@ public class HomePage extends BasePage {
 
         return new RegistrationPage(driver);
     }
+    
 
     // Enter product name
 

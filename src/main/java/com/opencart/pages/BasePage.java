@@ -47,6 +47,14 @@ public abstract class BasePage {
 
         waitForElementClickable(locator).click();
     }
+    
+    /*protected void clickElement(By locator) {
+        WebElement element =
+                waitForElementClickable(locator);
+
+        element.click();
+    }*/
+
 
     // Enter text
 

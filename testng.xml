@@ -10,11 +10,11 @@
 
         <classes>
 
-            <class name="com.opencart.tests.OpenCartLaunchTest"/>
-
             <class name="com.opencart.tests.BasePageTest"/>
-
-            <class name="com.opencart.tests.PageObjectValidationTest"/>
+            
+            <class name="com.opencart.tests.OpenCartLaunchTest"/>
+            
+           <class name="com.opencart.tests.PageObjectValidationTest"/>
 
             <class name="com.opencart.tests.UtilityValidationTest"/>
 
@@ -25,6 +25,7 @@
             <class name="com.opencart.tests.AssertionValidationTest"/>
             
             <class name="com.opencart.tests.RegistrationTest"/>
+            
 
         </classes>
 

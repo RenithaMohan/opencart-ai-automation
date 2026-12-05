@@ -1,7 +1,7 @@
-
 package com.opencart.pages;
 
 import java.util.List;
+import com.opencart.utils.JavaScriptUtils;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -143,7 +143,10 @@ public class RegistrationPage extends BasePage {
 
         if (checkbox.isSelected() != accept) {
 
-            clickElement(privacyPolicyCheckbox);
+            JavaScriptUtils.scrollAndClick(
+                driver,
+                privacyPolicyCheckbox
+            );
         }
     }
 
@@ -156,7 +159,10 @@ public class RegistrationPage extends BasePage {
 
     public void clickContinueButton() {
 
-        clickElement(continueButton);
+        JavaScriptUtils.scrollAndClick(
+            driver,
+            continueButton
+        );
     }
 
     // Retrieve general warning

@@ -1,7 +1,7 @@
-
 package com.opencart.utils;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.JavascriptExecutor;
@@ -63,6 +63,7 @@ public final class JavaScriptUtils {
             element
         );
     }
+    
 
     // Retrieve document title
 
@@ -96,5 +97,33 @@ public final class JavaScriptUtils {
             "arguments[0].style.outline='3px solid red';",
             element
         );
+    }
+
+    // Scroll and click
+
+    public static void scrollAndClick(
+            WebDriver driver, By locator) {
+
+        WebElement element =
+                WaitUtils.waitForClickable(driver, locator);
+
+        JavascriptExecutor js =
+                getExecutor(driver);
+
+        js.executeScript(
+            "arguments[0].scrollIntoView({block:'center', inline:'center'});",
+            element
+        );
+
+        try {
+            element.click();
+
+        } catch (ElementClickInterceptedException exception) {
+
+            js.executeScript(
+                "arguments[0].click();",
+                element
+            );
+        }
     }
 }

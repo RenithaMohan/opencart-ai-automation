@@ -1,4 +1,3 @@
-
 package com.opencart.tests;
 
 import org.testng.Assert;
@@ -8,6 +7,7 @@ import com.opencart.base.BaseTest;
 import com.opencart.pages.HomePage;
 import com.opencart.pages.LoginPage;
 import com.opencart.pages.RegistrationPage;
+import com.opencart.utils.ConfigReader;
 
 @Test(groups = {
 	    "regression",
@@ -16,6 +16,8 @@ import com.opencart.pages.RegistrationPage;
 public class PageObjectValidationTest extends BaseTest {
 
     @Test
+   
+
     public void verifyHomePageObject() {
 
         HomePage homePage =
@@ -32,10 +34,10 @@ public class PageObjectValidationTest extends BaseTest {
 
         HomePage homePage =
                 new HomePage(getDriver());
-
+     
         LoginPage loginPage =
                 homePage.navigateToLoginPage();
-
+        
         Assert.assertTrue(
             loginPage.isLoginPageDisplayed(),
             "Login page is not displayed"
@@ -50,6 +52,8 @@ public class PageObjectValidationTest extends BaseTest {
 
         RegistrationPage registrationPage =
                 homePage.navigateToRegistrationPage();
+        
+       
 
         Assert.assertTrue(
             registrationPage.isRegistrationPageDisplayed(),
