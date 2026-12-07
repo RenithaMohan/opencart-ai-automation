@@ -67,6 +67,27 @@ public class DataDrivenValidationTest {
             "Login data received: "
             + data.get("TestCaseID")
         );
+        
+        Assert.assertNotNull(
+        	    data.get("ExpectedMessage")
+        	);
+
+        	Assert.assertNotNull(
+        	    data.get("ErrorField")
+        	);
+
+        	Assert.assertNotNull(
+        	    data.get("CreateCustomer")
+        	);
+
+        	String createCustomer =
+        	    data.get("CreateCustomer");
+
+        	Assert.assertTrue(
+        	    "TRUE".equalsIgnoreCase(createCustomer)
+        	    || "FALSE".equalsIgnoreCase(createCustomer),
+        	    "Invalid CreateCustomer value"
+        	);
     }
 
     @Test(

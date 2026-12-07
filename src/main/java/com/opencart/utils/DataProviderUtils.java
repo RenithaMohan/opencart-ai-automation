@@ -128,4 +128,66 @@ public final class DataProviderUtils {
             "SearchData"
         );
     }
+
+@DataProvider(
+    name = "loginSmokeData",
+    parallel = false
+)
+public static Object[][] getLoginSmokeData() {
+
+    return filterLoginData(true);
+}
+
+@DataProvider(
+    name = "loginNegativeData",
+    parallel = false
+)
+public static Object[][] getLoginNegativeData() {
+
+    return filterLoginData(false);
+}
+
+private static Object[][] filterLoginData(
+        boolean smokeOnly) {
+
+    Object[][] enabledData =
+        ExcelUtils.getEnabledTestData(
+            TEST_DATA_FILE,
+            "LoginData"
+        );
+
+    List<Object[]> selected =
+        new ArrayList<>();
+
+    for (Object[] row : enabledData) {
+
+        if (!(row[0] instanceof Map<?, ?> data)) {
+
+            throw new IllegalStateException(
+                "Invalid login data structure"
+            );
+        }
+
+        boolean isSmokeCase =
+            "TC-LOGIN-001".equals(
+                data.get("TestCaseID")
+            );
+
+        if (isSmokeCase == smokeOnly) {
+
+            selected.add(row);
+        }
+    }
+
+    if (selected.isEmpty()) {
+
+        throw new IllegalStateException(
+            "No enabled login cases "
+            + "for the selected category"
+        );
+    }
+
+    return selected.toArray(new Object[0][]);
+}
+
 }

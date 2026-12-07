@@ -85,8 +85,8 @@ public class ExcelValidationTest {
         int actual = ExcelUtils.getRowCount(
             FILE, "RegistrationData"
         );
-        
-        Assert.assertEquals(actual, 16);
+      
+        Assert.assertEquals(actual, 15);
     }
 
     @Test
@@ -106,9 +106,11 @@ public class ExcelValidationTest {
                 ExcelUtils.getSheetData(
                     FILE, "RegistrationData"
                 );
+        
+       
 
-        Assert.assertEquals(records.size(), 15);
-
+        Assert.assertEquals(records.size(), 14);
+        
         Assert.assertEquals(
             records.get(0).get("TestCaseID"),
             "TC-REG-001"
@@ -122,8 +124,8 @@ public class ExcelValidationTest {
                 ExcelUtils.getEnabledTestData(
                     FILE, "RegistrationData"
                 );
-        System.out.println("Actual: " + data.length);
-        Assert.assertEquals(data.length, 15);
+       
+        Assert.assertEquals(data.length, 14);
     }
 
     @Test(

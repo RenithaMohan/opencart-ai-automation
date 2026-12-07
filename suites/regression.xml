@@ -31,6 +31,10 @@
             <class name="com.opencart.tests.AssertionValidationTest"/>
             
             <class name="com.opencart.tests.RegistrationTest"/>
+            
+            <class name="com.opencart.tests.LoginTest"/>
+
+            <class name="com.opencart.tests.AccountTest"/>
 
         </classes>
 

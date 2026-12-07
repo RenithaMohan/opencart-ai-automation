@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM
+    "https://testng.org/testng-1.0.dtd">
+
+<suite name="OpenCart Account Suite"
+       parallel="none">
+
+    <test name="Customer Account Tests">
+
+        <groups>
+            <run>
+                <include name="account"/>
+            </run>
+        </groups>
+
+        <classes>
+
+            <class name="com.opencart.tests.AccountTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>
