@@ -190,4 +190,117 @@ private static Object[][] filterLoginData(
     return selected.toArray(new Object[0][]);
 }
 
+
+@DataProvider(
+    name = "searchSmokeData",
+    parallel = false
+)
+public static Object[][] getSearchSmokeData() {
+
+    return filterModuleData(
+        "SearchData",
+        "TC-SRCH-001",
+        true
+    );
+}
+
+@DataProvider(
+    name = "searchExtendedData",
+    parallel = false
+)
+public static Object[][] getSearchExtendedData() {
+
+    return filterModuleData(
+        "SearchData",
+        "TC-SRCH-001",
+        false
+    );
+}
+
+@DataProvider(
+    name = "productData",
+    parallel = false
+)
+public static Object[][] getProductData() {
+
+    return ExcelUtils.getEnabledTestData(
+        TEST_DATA_FILE,
+        "ProductData"
+    );
+}
+
+@DataProvider(
+    name = "productSmokeData",
+    parallel = false
+)
+public static Object[][] getProductSmokeData() {
+
+    return filterModuleData(
+        "ProductData",
+        "TC-PROD-001",
+        true
+    );
+}
+
+@DataProvider(
+    name = "productExtendedData",
+    parallel = false
+)
+public static Object[][] getProductExtendedData() {
+
+    return filterModuleData(
+        "ProductData",
+        "TC-PROD-001",
+        false
+    );
+}
+
+private static Object[][] filterModuleData(
+        String sheetName,
+        String smokeTestCaseId,
+        boolean smokeOnly) {
+
+    Object[][] enabledData =
+        ExcelUtils.getEnabledTestData(
+            TEST_DATA_FILE,
+            sheetName
+        );
+
+    List<Object[]> selected =
+        new ArrayList<>();
+
+    for (Object[] row : enabledData) {
+
+        if (!(row[0] instanceof Map<?, ?> data)) {
+
+            throw new IllegalStateException(
+                "Invalid data structure in "
+                + sheetName
+            );
+        }
+
+        boolean isSmokeCase =
+            smokeTestCaseId.equals(
+                data.get("TestCaseID")
+            );
+
+        if (isSmokeCase == smokeOnly) {
+
+            selected.add(row);
+        }
+    }
+
+    if (selected.isEmpty()) {
+
+        throw new IllegalStateException(
+            "No enabled data for "
+            + sheetName
+            + " and smokeOnly="
+            + smokeOnly
+        );
+    }
+
+    return selected.toArray(new Object[0][]);
+}
+
 }

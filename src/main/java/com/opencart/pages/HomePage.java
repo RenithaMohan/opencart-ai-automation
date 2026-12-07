@@ -20,7 +20,7 @@ public class HomePage extends BasePage {
             By.name("search");
 
     private final By searchButton =
-            By.cssSelector("#search button");
+    		By.xpath("//button[@type='submit' and contains(@class,'btn-light')]");
 
     // Constructor
 
@@ -83,10 +83,19 @@ public class HomePage extends BasePage {
 
     // Search for a product
 
-    public void searchProduct(String productName) {
+    public String getSearchText() {
+
+        return waitForElementVisible(searchInput)
+            .getDomProperty("value");
+    }
+
+    public SearchResultsPage searchProduct(
+            String productName) {
 
         enterSearchText(productName);
 
         clickSearchButton();
+
+        return new SearchResultsPage(driver);
     }
 }

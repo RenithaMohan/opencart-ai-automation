@@ -116,5 +116,64 @@ public class DataDrivenValidationTest {
             "Search data received: "
             + data.get("TestCaseID")
         );
+        
+        Assert.assertNotNull(
+        	    data.get("ExpectedProduct")
+        	);
+
+        	Assert.assertNotNull(
+        	    data.get("ExpectedMessage")
+        	);
     }
+
+@Test(
+    groups = {
+        "framework",
+        "regression"
+    },
+    dataProvider = "productData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyProductData(
+        Map<String, String> data) {
+
+    Assert.assertNotNull(
+        data.get("TestCaseID")
+    );
+
+    Assert.assertFalse(
+        data.get("SearchKeyword").isBlank()
+    );
+
+    Assert.assertFalse(
+        data.get("ProductName").isBlank()
+    );
+
+    Assert.assertNotNull(
+        data.get("ExpectedPrice")
+    );
+
+    Assert.assertNotNull(
+        data.get("ExpectedAvailability")
+    );
+
+    Assert.assertNotNull(
+        data.get("Quantity")
+    );
+
+    Assert.assertFalse(
+        data.get("ExpectedResult").isBlank()
+    );
+
+    Assert.assertEquals(
+        data.get("RunMode").trim().toUpperCase(),
+        "Y"
+    );
+
+    System.out.println(
+        "Product data received: "
+        + data.get("TestCaseID")
+    );
+}
+
 }
