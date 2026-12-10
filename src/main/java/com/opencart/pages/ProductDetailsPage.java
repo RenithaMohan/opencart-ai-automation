@@ -9,6 +9,7 @@ import org.openqa.selenium.JavascriptExecutor;
 
 import com.opencart.utils.JavaScriptUtils;
 import com.opencart.utils.WaitUtils;
+import com.opencart.utils.WishlistNotificationUtils;
 
 public class ProductDetailsPage extends BasePage {
 
@@ -47,7 +48,10 @@ public class ProductDetailsPage extends BasePage {
 
     private final By addToCartButton =
         By.id("button-cart");
-
+    
+    private final By addToWishlistButton =
+            By.xpath("//*[@id='content']//button"
+                    + "[.//i[contains(@class,'fa-heart')]]");
 
     // Constructor
 
@@ -205,4 +209,25 @@ public class ProductDetailsPage extends BasePage {
             driver, addToCartButton
         ).isEnabled();
     }
+    
+
+public boolean isAddToWishlistButtonDisplayed() {
+
+    return isElementDisplayed(addToWishlistButton);
+}
+
+public boolean isAddToWishlistButtonEnabled() {
+
+    return waitForElementVisible(addToWishlistButton)
+        .isEnabled();
+}
+
+public String addProductToWishlist() {
+
+    clickElement(addToWishlistButton);
+
+    return WishlistNotificationUtils
+        .waitForWishlistNotification(driver);
+}
+
 }

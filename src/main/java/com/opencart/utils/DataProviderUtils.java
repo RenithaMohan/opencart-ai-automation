@@ -303,4 +303,44 @@ private static Object[][] filterModuleData(
     return selected.toArray(new Object[0][]);
 }
 
+
+@DataProvider(
+    name = "wishlistData",
+    parallel = false
+)
+public static Object[][] getWishlistData() {
+
+    return ExcelUtils.getEnabledTestData(
+        TEST_DATA_FILE,
+        "WishlistData"
+    );
+}
+
+@DataProvider(
+    name = "wishlistSmokeData",
+    parallel = false
+)
+public static Object[][] getWishlistSmokeData() {
+
+    return filterModuleData(
+        "WishlistData",
+        "TC-WISH-001",
+        true
+    );
+}
+
+@DataProvider(
+    name = "wishlistExtendedData",
+    parallel = false
+)
+public static Object[][] getWishlistExtendedData() {
+
+    return filterModuleData(
+        "WishlistData",
+        "TC-WISH-001",
+        false
+    );
+}
+
+
 }

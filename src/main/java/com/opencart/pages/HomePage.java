@@ -3,6 +3,8 @@ package com.opencart.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import com.opencart.utils.JavaScriptUtils;
+
 public class HomePage extends BasePage {
 
     // Locators
@@ -22,6 +24,9 @@ public class HomePage extends BasePage {
     private final By searchButton =
     		By.xpath("//button[@type='submit' and contains(@class,'btn-light')]");
 
+    private final By headerWishlistLink =
+    	    By.id("wishlist-total");
+    
     // Constructor
 
     public HomePage(WebDriver driver) {
@@ -98,4 +103,41 @@ public class HomePage extends BasePage {
 
         return new SearchResultsPage(driver);
     }
+    
+
+    public WishlistPage navigateToWishlistPage() {
+
+        JavaScriptUtils.scrollAndClick(
+                driver, By.id("wishlist-total")
+        );
+
+        return new WishlistPage(driver);
+    }
+
+public String getWishlistHeaderText() {
+
+    return getElementText(headerWishlistLink);
+}
+
+public int getWishlistCount() {
+
+    String headerText =
+        getWishlistHeaderText();
+
+    java.util.regex.Matcher matcher =
+        java.util.regex.Pattern
+            .compile("\\((\\d+)\\)")
+            .matcher(headerText);
+
+    if (!matcher.find()) {
+
+        throw new IllegalStateException(
+            "Unable to identify wishlist count: "
+            + headerText
+        );
+    }
+
+    return Integer.parseInt(matcher.group(1));
+}
+
 }

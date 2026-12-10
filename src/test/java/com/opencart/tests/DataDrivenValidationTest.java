@@ -176,4 +176,88 @@ public void verifyProductData(
     );
 }
 
+
+@Test(
+    groups = {
+        "framework",
+        "regression"
+    },
+    dataProvider = "wishlistData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyWishlistData(
+        Map<String, String> data) {
+
+    Assert.assertNotNull(
+        data.get("TestCaseID")
+    );
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    Assert.assertNotNull(
+        data.get("ProductName")
+    );
+
+    Assert.assertNotNull(
+        data.get("SecondProduct")
+    );
+
+    Assert.assertNotNull(
+        data.get("ActionSource")
+    );
+
+    Assert.assertNotNull(
+        data.get("ExpectedResult")
+    );
+
+    Assert.assertFalse(
+        data.get("ExpectedResult").isBlank()
+    );
+
+    Assert.assertNotNull(
+        data.get("ExpectedCount")
+    );
+
+    Assert.assertNotNull(
+        data.get("ExpectedMessage")
+    );
+
+    Assert.assertEquals(
+        data.get("RunMode").trim().toUpperCase(),
+        "Y"
+    );
+
+    String expectedResult =
+        data.get("ExpectedResult");
+
+    if (!"EMPTY_WISHLIST".equals(expectedResult)) {
+
+        Assert.assertFalse(
+            data.get("ProductName").isBlank(),
+            "Product name is required"
+        );
+    }
+
+    if (!"GUEST_NOTIFICATION".equals(expectedResult)) {
+
+        int expectedCount =
+            Integer.parseInt(
+                data.get("ExpectedCount")
+            );
+
+        Assert.assertTrue(
+            expectedCount >= 0,
+            "Wishlist count cannot be negative"
+        );
+    }
+
+    System.out.println(
+        "Wishlist data received: "
+        + data.get("TestCaseID")
+    );
+}
+
+
 }

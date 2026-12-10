@@ -28,6 +28,8 @@
 
 			<class name="com.opencart.tests.ProductDetailsTest"/>
 			
+			<class name="com.opencart.tests.WishlistTest"/>
+			
         </classes>
 
     </test>

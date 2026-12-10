@@ -9,6 +9,7 @@ import org.openqa.selenium.WebElement;
 
 import com.opencart.utils.JavaScriptUtils;
 import com.opencart.utils.WaitUtils;
+import com.opencart.utils.WishlistNotificationUtils;
 
 public class SearchResultsPage extends BasePage {
 
@@ -40,6 +41,12 @@ public class SearchResultsPage extends BasePage {
         "//*[@id='content']"
         + "//*[contains(@class,'product-thumb')]"
         + "//h4/a[normalize-space()='%s']";
+
+    private final String wishlistButtonXPath =
+        "//*[@id='content']"
+        + "//*[contains(@class,'product-thumb')]"
+        + "[.//h4/a[normalize-space()='%s']]"
+        + "//button[.//i[contains(@class,'fa-heart')]]";
 
 
     // Constructor
@@ -251,4 +258,35 @@ public class SearchResultsPage extends BasePage {
 
         return new ProductDetailsPage(driver);
     }
+
+
+    // Add a specific product to wishlist from search results
+
+    public String addProductToWishlist(
+            String expectedProductName) {
+
+        By productWishlistButton = By.xpath(
+            String.format(
+                wishlistButtonXPath,
+                expectedProductName
+            )
+        );
+
+        System.out.println(
+            "Adding product to wishlist: "
+            + expectedProductName
+        );
+
+        JavaScriptUtils.scrollAndClick(
+            driver, productWishlistButton
+        );
+
+        System.out.println(
+            "Wishlist button clicked successfully"
+        );
+
+        return WishlistNotificationUtils
+            .waitForWishlistNotification(driver);
+    }
+
 }

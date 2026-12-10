@@ -39,6 +39,8 @@
             <class name="com.opencart.tests.SearchTest"/>
 
 			<class name="com.opencart.tests.ProductDetailsTest"/>
+			
+			<class name="com.opencart.tests.WishlistTest"/>
 
         </classes>
 

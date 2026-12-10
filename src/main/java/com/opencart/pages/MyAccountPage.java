@@ -23,6 +23,11 @@ public class MyAccountPage extends BasePage {
     public MyAccountPage(WebDriver driver) {
         super(driver);
     }
+    
+    private final By wishlistLink =
+    	    By.cssSelector(
+    	        "#content a[href*='account/wishlist']"
+    	    );
 
     public void waitForAccountPage() {
 
@@ -103,4 +108,13 @@ public class MyAccountPage extends BasePage {
 
         return logoutPage;
     }
+    
+
+public WishlistPage navigateToWishlistPage() {
+
+    clickElement(wishlistLink);
+
+    return new WishlistPage(driver);
+}
+
 }
