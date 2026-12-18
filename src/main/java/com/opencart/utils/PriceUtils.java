@@ -2,6 +2,7 @@
 package com.opencart.utils;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -75,4 +76,67 @@ public final class PriceUtils {
         return parsePrice(priceText)
             .compareTo(BigDecimal.ZERO) > 0;
     }
+    
+
+
+        public static BigDecimal parseCartPrice(
+                String priceText) {
+
+            if (priceText == null ||
+                    priceText.isBlank()) {
+
+                throw new IllegalArgumentException(
+                        "Price must not be empty"
+                );
+            }
+
+            String cleanedPrice = priceText
+                    .replace("$", "")
+                    .replace(",", "")
+                    .trim();
+
+            if (!cleanedPrice.matches(
+                    "-?\\d+(\\.\\d+)?")) {
+
+                throw new IllegalArgumentException(
+                        "Unsupported price format: "
+                                + priceText
+                );
+            }
+
+            return new BigDecimal(cleanedPrice);
+        }
+
+        public static BigDecimal calculateLineTotal(
+                BigDecimal unitPrice,
+                int quantity) {
+
+            if (quantity < 0) {
+
+                throw new IllegalArgumentException(
+                        "Quantity cannot be negative"
+                );
+            }
+
+            return unitPrice.multiply(
+                    BigDecimal.valueOf(quantity)
+            );
+        }
+
+        public static BigDecimal roundCurrency(
+                BigDecimal amount) {
+
+            return amount.setScale(
+                    2,
+                    RoundingMode.HALF_UP
+            );
+        }
+
+        public static boolean arePricesEqual(
+                BigDecimal actual,
+                BigDecimal expected) {
+
+            return actual.compareTo(expected) == 0;
+        }
+    
 }

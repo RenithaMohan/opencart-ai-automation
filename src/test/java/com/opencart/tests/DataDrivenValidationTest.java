@@ -259,5 +259,47 @@ public void verifyWishlistData(
     );
 }
 
+@Test(
+	    groups = {"framework", "regression"},
+	    dataProvider = "cartData",
+	    dataProviderClass = DataProviderUtils.class
+	)
+	public void verifyCartData(
+	        Map<String, String> data) {
+
+	    Assert.assertNotNull(
+	        data.get("TestCaseID")
+	    );
+
+	    Assert.assertFalse(
+	        data.get("ProductName").isBlank()
+	    );
+
+	    Assert.assertTrue(
+	        Integer.parseInt(
+	            data.get("InitialQuantity")
+	        ) > 0
+	    );
+
+	    Assert.assertNotNull(
+	        data.get("UpdatedQuantity")
+	    );
+
+	    Assert.assertNotNull(
+	        data.get("ExpectedQuantity")
+	    );
+
+	    Assert.assertFalse(
+	        data.get("ExpectedResult").isBlank()
+	    );
+
+	    Assert.assertEquals(
+	        data.get("RunMode"),
+	        "Y"
+	    );
+	}
+
+
+
 
 }

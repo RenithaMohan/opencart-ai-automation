@@ -1,3 +1,4 @@
+
 package com.opencart.pages;
 
 import java.util.List;
@@ -48,14 +49,20 @@ public class SearchResultsPage extends BasePage {
         + "[.//h4/a[normalize-space()='%s']]"
         + "//button[.//i[contains(@class,'fa-heart')]]";
 
+    private final By cartProductCards =
+        By.cssSelector(".product-thumb");
+
+    private final By cartProductTitle =
+        By.cssSelector("h4 a");
+
+    private final By searchAddToCartButton =
+        By.cssSelector("button[onclick*='cart.add']");
 
     // Constructor
 
     public SearchResultsPage(WebDriver driver) {
-
         super(driver);
     }
-
 
     // Wait for search results page
 
@@ -70,21 +77,16 @@ public class SearchResultsPage extends BasePage {
         );
 
         WaitUtils.getWait(driver).until(currentDriver ->
-
             !getVisibleProductCards().isEmpty()
-
-            || hasNoResultsMessage()
+                || hasNoResultsMessage()
         );
     }
-
 
     // Get search page heading
 
     public String getSearchHeading() {
-
         return getElementText(pageHeading);
     }
-
 
     // Verify search page is displayed
 
@@ -92,10 +94,8 @@ public class SearchResultsPage extends BasePage {
 
         return driver.getCurrentUrl()
                 .contains("product/search")
-
             && isElementDisplayed(pageHeading);
     }
-
 
     // Get all visible product cards
 
@@ -107,14 +107,11 @@ public class SearchResultsPage extends BasePage {
             .toList();
     }
 
-
     // Get total visible product count
 
     public int getProductCount() {
-
         return getVisibleProductCards().size();
     }
-
 
     // Get all product names
 
@@ -123,14 +120,11 @@ public class SearchResultsPage extends BasePage {
         return getVisibleProductCards()
             .stream()
             .map(card ->
-
                 card.findElement(productName)
                     .getText().trim()
-
             )
             .toList();
     }
-
 
     // Verify exact product name
 
@@ -140,18 +134,13 @@ public class SearchResultsPage extends BasePage {
         return getProductNames()
             .stream()
             .anyMatch(name ->
-
-                name.equalsIgnoreCase(
-                    expectedProductName
-                )
+                name.equalsIgnoreCase(expectedProductName)
             );
     }
 
-
     // Verify product matching search keyword
 
-    public boolean containsMatchingProduct(
-            String keyword) {
+    public boolean containsMatchingProduct(String keyword) {
 
         String normalizedKeyword =
             keyword.toLowerCase(Locale.ROOT);
@@ -159,12 +148,10 @@ public class SearchResultsPage extends BasePage {
         return getProductNames()
             .stream()
             .anyMatch(name ->
-
                 name.toLowerCase(Locale.ROOT)
                     .contains(normalizedKeyword)
             );
     }
-
 
     // Verify no results message is displayed
 
@@ -175,14 +162,11 @@ public class SearchResultsPage extends BasePage {
             .anyMatch(WebElement::isDisplayed);
     }
 
-
     // Get no results message
 
     public String getNoResultsMessage() {
-
         return getElementText(noResultsMessage);
     }
-
 
     // Find a specific product card
 
@@ -191,27 +175,21 @@ public class SearchResultsPage extends BasePage {
 
         return WaitUtils.getWait(driver).until(
             currentDriver ->
-
                 getVisibleProductCards()
                     .stream()
                     .filter(card ->
-
                         card.findElement(productName)
                             .getText().trim()
-                            .equalsIgnoreCase(
-                                expectedProductName
-                            )
+                            .equalsIgnoreCase(expectedProductName)
                     )
                     .findFirst()
                     .orElse(null)
         );
     }
 
-
     // Get product price
 
-    public String getProductPrice(
-            String expectedProductName) {
+    public String getProductPrice(String expectedProductName) {
 
         WebElement card =
             findProductCard(expectedProductName);
@@ -222,7 +200,6 @@ public class SearchResultsPage extends BasePage {
         for (WebElement price : discountedPrices) {
 
             if (price.isDisplayed()) {
-
                 return price.getText().trim();
             }
         }
@@ -231,17 +208,13 @@ public class SearchResultsPage extends BasePage {
             .getText().trim();
     }
 
-
     // Select product and navigate to details page
 
     public ProductDetailsPage selectProduct(
             String expectedProductName) {
 
         By productLink = By.xpath(
-            String.format(
-                productLinkXPath,
-                expectedProductName
-            )
+            String.format(productLinkXPath, expectedProductName)
         );
 
         System.out.println(
@@ -258,7 +231,6 @@ public class SearchResultsPage extends BasePage {
 
         return new ProductDetailsPage(driver);
     }
-
 
     // Add a specific product to wishlist from search results
 
@@ -289,4 +261,34 @@ public class SearchResultsPage extends BasePage {
             .waitForWishlistNotification(driver);
     }
 
+    // Add search product to cart
+
+    public void addSearchProductToCart(
+            String expectedProduct) {
+
+        WebElement productCard =
+            WaitUtils.getWait(driver).until(currentDriver -> {
+
+                for (WebElement card :
+                        currentDriver.findElements(cartProductCards)) {
+
+                    String actualProduct = card
+                        .findElement(cartProductTitle)
+                        .getText()
+                        .trim();
+
+                    if (actualProduct.equalsIgnoreCase(
+                            expectedProduct)) {
+
+                        return card;
+                    }
+                }
+
+                return null;
+            });
+
+        productCard.findElement(
+            searchAddToCartButton
+        ).click();
+    }
 }

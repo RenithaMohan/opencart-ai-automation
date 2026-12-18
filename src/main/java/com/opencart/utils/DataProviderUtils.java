@@ -342,5 +342,78 @@ public static Object[][] getWishlistExtendedData() {
     );
 }
 
+@DataProvider(
+	    name = "cartSmokeData",
+	    parallel = false
+	)
+	public static Object[][] getCartSmokeData() {
+
+	    return filterCartData(true);
+	}
+
+	@DataProvider(
+	    name = "cartExtendedData",
+	    parallel = false
+	)
+	public static Object[][] getCartExtendedData() {
+
+	    return filterCartData(false);
+	}
+	
+	private static Object[][] filterCartData(
+	        boolean smokeOnly) {
+
+	    Object[][] allData =
+	            ExcelUtils.getEnabledTestData(
+	                "testdata/TestData.xlsx",
+	                "CartData"
+	            );
+
+	    List<Object[]> selected =
+	            new ArrayList<>();
+
+	    for (Object[] row : allData) {
+
+	        if (!(row[0] instanceof Map<?, ?> data)) {
+
+	            throw new IllegalArgumentException(
+	                "Invalid cart test data"
+	            );
+	        }
+
+	        boolean smokeCase =
+	                "TC-CART-001".equals(
+	                    data.get("TestCaseID")
+	                );
+
+	        if (smokeOnly == smokeCase) {
+
+	            selected.add(row);
+	        }
+	    }
+
+	    if (selected.isEmpty()) {
+
+	        throw new IllegalStateException(
+	            "No matching enabled cart test data"
+	        );
+	    }
+
+	    return selected.toArray(
+	            new Object[0][]
+	    );
+	}
+	
+	@DataProvider(
+		    name = "cartData",
+		    parallel = false
+		)
+		public static Object[][] getCartData() {
+
+		    return ExcelUtils.getEnabledTestData(
+		            "testdata/TestData.xlsx",
+		            "CartData"
+		    );
+		}
 
 }

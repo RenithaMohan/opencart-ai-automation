@@ -52,6 +52,10 @@ public class ProductDetailsPage extends BasePage {
     private final By addToWishlistButton =
             By.xpath("//*[@id='content']//button"
                     + "[.//i[contains(@class,'fa-heart')]]");
+    
+    private final By cartQuantityInput =
+            By.id("input-quantity");
+
 
     // Constructor
 
@@ -228,6 +232,21 @@ public String addProductToWishlist() {
 
     return WishlistNotificationUtils
         .waitForWishlistNotification(driver);
+}
+
+public void setProductQuantity(int quantity) {
+
+    enterText(
+        cartQuantityInput,
+        String.valueOf(quantity)
+    );
+}
+
+public void addProductToCart(int quantity) {
+
+    setProductQuantity(quantity);
+
+    clickElement(addToCartButton);
 }
 
 }

@@ -30,6 +30,8 @@
 
             <class name="com.opencart.tests.AssertionValidationTest"/>
 
+			<class name="com.opencart.tests.PriceValidationTest"/>
+			
         </classes>
 
     </test>

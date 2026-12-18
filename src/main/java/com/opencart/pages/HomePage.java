@@ -27,6 +27,20 @@ public class HomePage extends BasePage {
     private final By headerWishlistLink =
     	    By.id("wishlist-total");
     
+    private final By shoppingCartLink =
+            By.cssSelector(
+                "#top-links a[href*='checkout/cart']"
+            );
+
+    private final By cartHeader =
+            By.id("cart-total");
+    
+    private final By cartQuantityInput =
+            By.id("input-quantity");
+
+    private final By addToCartButton =
+            By.id("button-cart");
+    
     // Constructor
 
     public HomePage(WebDriver driver) {
@@ -138,6 +152,23 @@ public int getWishlistCount() {
     }
 
     return Integer.parseInt(matcher.group(1));
+}
+
+public ShoppingCartPage navigateToShoppingCart() {
+
+    clickElement(shoppingCartLink);
+
+    ShoppingCartPage cartPage =
+            new ShoppingCartPage(driver);
+
+    cartPage.waitForCartPage();
+
+    return cartPage;
+}
+
+public String getCartHeaderText() {
+
+    return getElementText(cartHeader);
 }
 
 }

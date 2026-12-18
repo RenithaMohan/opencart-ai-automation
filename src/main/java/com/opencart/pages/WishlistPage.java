@@ -31,6 +31,19 @@ public class WishlistPage extends BasePage {
                     + "'Your wish list is empty')]"
             );
     
+    private final By wishlistCartRows =
+            By.cssSelector(
+                "#content table tbody tr"
+            );
+
+    private final By wishlistCartProductName =
+            By.cssSelector("td:nth-child(2) a");
+
+    private final By wishlistAddToCartButton =
+            By.cssSelector(
+                "button[onclick*='cart.add']"
+            );
+    
 
     public WishlistPage(WebDriver driver) {
         super(driver);
@@ -142,5 +155,34 @@ public class WishlistPage extends BasePage {
     public boolean isWishlistEmpty() {
         return getWishlistProductCount() == 0
                 && hasEmptyWishlistMessage();
+    }
+    
+    public void addWishlistProductToCart(
+            String expectedProduct) {
+
+        WebElement productRow =
+                WaitUtils.getWait(driver).until(currentDriver -> {
+
+            for (WebElement row :
+                    currentDriver.findElements(wishlistCartRows)) {
+
+                String actualProduct = row
+                        .findElement(wishlistCartProductName)
+                        .getText()
+                        .trim();
+
+                if (actualProduct.equalsIgnoreCase(
+                        expectedProduct)) {
+
+                    return row;
+                }
+            }
+
+            return null;
+        });
+
+        productRow.findElement(
+                wishlistAddToCartButton
+        ).click();
     }
 }
