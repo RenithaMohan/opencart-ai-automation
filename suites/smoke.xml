@@ -32,6 +32,8 @@
 			
 			<class name="com.opencart.tests.ShoppingCartTest"/>
 			
+			<class name="com.opencart.tests.CheckoutTest"/>
+			
         </classes>
 
     </test>

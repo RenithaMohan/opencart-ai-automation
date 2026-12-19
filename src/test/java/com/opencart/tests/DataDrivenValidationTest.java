@@ -301,5 +301,92 @@ public void verifyWishlistData(
 
 
 
+@Test(
+    groups = {"framework", "regression"},
+    dataProvider = "checkoutData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyCheckoutData(
+        Map<String, String> data) {
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    Assert.assertFalse(
+        data.get("ProductName").isBlank()
+    );
+
+    Assert.assertTrue(
+        Integer.parseInt(
+            data.get("Quantity")
+        ) > 0
+    );
+
+    String[] addressFields = {
+        "FirstName",
+        "LastName",
+        "Address1",
+        "City",
+        "Postcode",
+        "Country",
+        "Region"
+    };
+
+    for (String field : addressFields) {
+
+        Assert.assertNotNull(
+            data.get(field),
+            "Missing column: " + field
+        );
+    }
+
+    Assert.assertFalse(
+        data.get("ShippingMethod").isBlank()
+    );
+
+    Assert.assertEquals(
+        data.get("PaymentMethod"),
+        "cod"
+    );
+
+    Assert.assertTrue(
+        "TRUE".equalsIgnoreCase(
+            data.get("AcceptTerms")
+        )
+        || "FALSE".equalsIgnoreCase(
+            data.get("AcceptTerms")
+        )
+    );
+
+    Assert.assertTrue(
+        "SUCCESS".equals(
+            data.get("ExpectedResult")
+        )
+        || "ADDRESS_REJECTED".equals(
+            data.get("ExpectedResult")
+        )
+    );
+
+    if ("ADDRESS_REJECTED".equals(
+            data.get("ExpectedResult"))) {
+
+        Assert.assertFalse(
+            data.get("ErrorField").isBlank()
+        );
+
+        Assert.assertFalse(
+            data.get("ExpectedMessage").isBlank()
+        );
+    }
+
+    Assert.assertEquals(
+        data.get("RunMode"),
+        "Y"
+    );
+}
+
+
+
 
 }

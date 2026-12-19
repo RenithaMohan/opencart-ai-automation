@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="OpenCart Orders Suite"
+       parallel="none">
+
+    <test name="Order History Tests">
+
+        <groups>
+            <run>
+                <include name="orders"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="com.opencart.tests.OrderHistoryTest"/>
+        </classes>
+
+    </test>
+
+</suite>

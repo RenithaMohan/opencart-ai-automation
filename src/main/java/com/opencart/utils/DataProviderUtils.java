@@ -415,5 +415,77 @@ public static Object[][] getWishlistExtendedData() {
 		            "CartData"
 		    );
 		}
+	
+	@DataProvider(
+		    name = "checkoutSmokeData",
+		    parallel = false
+		)
+		public static Object[][] getCheckoutSmokeData() {
+
+		    return filterCheckoutData(true);
+		}
+
+		@DataProvider(
+		    name = "checkoutNegativeData",
+		    parallel = false
+		)
+		public static Object[][] getCheckoutNegativeData() {
+
+		    return filterCheckoutData(false);
+		}
+
+		@DataProvider(
+		    name = "checkoutData",
+		    parallel = false
+		)
+		public static Object[][] getCheckoutData() {
+
+		    return ExcelUtils.getEnabledTestData(
+		        "testdata/TestData.xlsx",
+		        "CheckoutData"
+		    );
+		}
+
+private static Object[][] filterCheckoutData(
+        boolean smokeOnly) {
+
+    Object[][] allData =
+            getCheckoutData();
+
+    List<Object[]> selected =
+            new ArrayList<>();
+
+    for (Object[] row : allData) {
+
+        if (!(row[0] instanceof Map<?, ?> data)) {
+
+            throw new IllegalArgumentException(
+                "Invalid checkout data"
+            );
+        }
+
+        boolean smokeCase =
+                "TC-CHK-001".equals(
+                    data.get("TestCaseID")
+                );
+
+        if (smokeOnly == smokeCase) {
+
+            selected.add(row);
+        }
+    }
+
+    if (selected.isEmpty()) {
+
+        throw new IllegalStateException(
+            "No matching enabled checkout data"
+        );
+    }
+
+    return selected.toArray(
+        new Object[0][]
+    );
+}
+
 
 }

@@ -45,6 +45,11 @@
 			<class name="com.opencart.tests.ShoppingCartTest"/>
 
 			<class name="com.opencart.tests.PriceValidationTest"/>
+			
+			<class name="com.opencart.tests.CheckoutTest"/>
+
+<class name="com.opencart.tests.OrderHistoryTest"/>
+
         </classes>
 
     </test>

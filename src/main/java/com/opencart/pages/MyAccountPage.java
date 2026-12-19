@@ -28,6 +28,9 @@ public class MyAccountPage extends BasePage {
     	    By.cssSelector(
     	        "#content a[href*='account/wishlist']"
     	    );
+    
+    private final By orderHistoryLink =
+            By.linkText("View your order history");
 
     public void waitForAccountPage() {
 
@@ -115,6 +118,18 @@ public WishlistPage navigateToWishlistPage() {
     clickElement(wishlistLink);
 
     return new WishlistPage(driver);
+}
+
+public OrderHistoryPage navigateToOrderHistory() {
+
+    clickElement(orderHistoryLink);
+
+    OrderHistoryPage historyPage =
+            new OrderHistoryPage(driver);
+
+    historyPage.waitForOrderHistory();
+
+    return historyPage;
 }
 
 }
