@@ -488,4 +488,67 @@ private static Object[][] filterCheckoutData(
 }
 
 
+@DataProvider(
+    name = "adminLoginData",
+    parallel = false
+)
+public static Object[][] getAdminLoginData() {
+
+    return ExcelUtils.getEnabledTestData(
+        TEST_DATA_FILE,
+        "AdminLoginData"
+    );
+}
+
+@DataProvider(
+    name = "adminLoginSmokeData",
+    parallel = false
+)
+public static Object[][] getAdminLoginSmokeData() {
+
+    return filterModuleData(
+        "AdminLoginData",
+        "TC-ADM-001",
+        true
+    );
+}
+
+@DataProvider(
+    name = "adminLoginNegativeData",
+    parallel = false
+)
+public static Object[][] getAdminLoginNegativeData() {
+
+    return filterModuleData(
+        "AdminLoginData",
+        "TC-ADM-001",
+        false
+    );
+}
+
+@DataProvider(
+    name = "adminProductData",
+    parallel = false
+)
+public static Object[][] getAdminProductData() {
+
+    return ExcelUtils.getEnabledTestData(
+        TEST_DATA_FILE,
+        "AdminProductData"
+    );
+}
+
+@DataProvider(
+    name = "adminCategoryData",
+    parallel = false
+)
+public static Object[][] getAdminCategoryData() {
+
+    return ExcelUtils.getEnabledTestData(
+        TEST_DATA_FILE,
+        "AdminCategoryData"
+    );
+}
+
+
 }

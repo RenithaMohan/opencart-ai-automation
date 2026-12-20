@@ -50,6 +50,16 @@
 
 <class name="com.opencart.tests.OrderHistoryTest"/>
 
+<class name="com.opencart.tests.admin.AdminLoginTest"/>
+
+<class name="com.opencart.tests.admin.AdminProductTest"/>
+
+<class name="com.opencart.tests.admin.AdminCategoryTest"/>
+
+<class name="com.opencart.tests.admin.AdminCustomerTest"/>
+
+<class name="com.opencart.tests.admin.AdminOrderTest"/>
+
         </classes>
 
     </test>

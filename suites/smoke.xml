@@ -34,6 +34,8 @@
 			
 			<class name="com.opencart.tests.CheckoutTest"/>
 			
+			<class name="com.opencart.tests.admin.AdminLoginTest"/>
+			
         </classes>
 
     </test>

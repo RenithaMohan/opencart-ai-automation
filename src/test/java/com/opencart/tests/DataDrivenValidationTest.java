@@ -388,5 +388,115 @@ public void verifyCheckoutData(
 
 
 
+@Test(
+    groups = {"framework", "regression"},
+    dataProvider = "adminLoginData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyAdminLoginData(
+        Map<String, String> data) {
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    Assert.assertNotNull(
+        data.get("Username")
+    );
+
+    Assert.assertNotNull(
+        data.get("Password")
+    );
+
+    Assert.assertTrue(
+        "SUCCESS".equals(
+            data.get("ExpectedResult")
+        )
+        || "REJECTED".equals(
+            data.get("ExpectedResult")
+        )
+    );
+
+    Assert.assertEquals(
+        data.get("RunMode"),
+        "Y"
+    );
+}
+
+@Test(
+    groups = {"framework", "regression"},
+    dataProvider = "adminProductData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyAdminProductData(
+        Map<String, String> data) {
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    Assert.assertFalse(
+        data.get("ProductPrefix").isBlank()
+    );
+
+    Assert.assertTrue(
+        new java.math.BigDecimal(
+            data.get("Price")
+        ).signum() >= 0
+    );
+
+    Assert.assertTrue(
+        Integer.parseInt(
+            data.get("Quantity")
+        ) >= 0
+    );
+
+    Assert.assertTrue(
+        java.util.Set.of(
+            "CREATE",
+            "SEARCH",
+            "UPDATE_PRICE",
+            "UPDATE_QUANTITY",
+            "DISABLE",
+            "INVALID_NAME"
+        ).contains(data.get("ExpectedResult"))
+    );
+
+    Assert.assertEquals(
+        data.get("RunMode"),
+        "Y"
+    );
+}
+
+@Test(
+    groups = {"framework", "regression"},
+    dataProvider = "adminCategoryData",
+    dataProviderClass = DataProviderUtils.class
+)
+public void verifyAdminCategoryData(
+        Map<String, String> data) {
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    Assert.assertFalse(
+        data.get("CategoryPrefix").isBlank()
+    );
+
+    Assert.assertTrue(
+        java.util.Set.of(
+            "CREATE",
+            "SEARCH",
+            "INVALID_NAME"
+        ).contains(data.get("ExpectedResult"))
+    );
+
+    Assert.assertEquals(
+        data.get("RunMode"),
+        "Y"
+    );
+}
+
 
 }

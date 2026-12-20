@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="OpenCart Admin Suite"
+       parallel="none">
+
+    <test name="Admin Management Tests">
+
+        <groups>
+            <run>
+                <include name="admin"/>
+            </run>
+        </groups>
+
+        <classes>
+
+            <class name="com.opencart.tests.admin.AdminLoginTest"/>
+
+            <class name="com.opencart.tests.admin.AdminProductTest"/>
+
+            <class name="com.opencart.tests.admin.AdminCategoryTest"/>
+
+            <class name="com.opencart.tests.admin.AdminCustomerTest"/>
+
+            <class name="com.opencart.tests.admin.AdminOrderTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>

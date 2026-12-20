@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Admin Login Suite"
+       parallel="none">
+
+    <test name="Admin Authentication">
+
+        <groups>
+            <run>
+                <include name="admin-products"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="com.opencart.tests.admin.AdminProductTest"/>
+        </classes>
+
+    </test>
+
+</suite>

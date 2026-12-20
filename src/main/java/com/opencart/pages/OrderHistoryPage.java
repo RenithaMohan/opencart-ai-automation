@@ -125,4 +125,35 @@ public class OrderHistoryPage extends BasePage {
 
         return detailsPage;
     }
+    
+    public String getOrderStatus(String orderId) {
+
+        return WaitUtils.getWait(driver).until(currentDriver -> {
+
+            for (WebElement row :
+                    currentDriver.findElements(orderRows)) {
+
+                List<WebElement> cells =
+                        row.findElements(By.tagName("td"));
+
+                if (cells.size() >= 4) {
+
+                    String actualId =
+                            cells.get(0)
+                                .getText()
+                                .trim()
+                                .replace("#", "");
+
+                    if (actualId.equals(orderId)) {
+
+                        return cells.get(3)
+                                .getText()
+                                .trim();
+                    }
+                }
+            }
+
+            return null;
+        });
+    }
 }

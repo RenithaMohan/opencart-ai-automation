@@ -36,7 +36,11 @@
 			
 			<class name="com.opencart.tests.CheckoutTest"/>
 
-<class name="com.opencart.tests.OrderHistoryTest"/>	            
+<class name="com.opencart.tests.OrderHistoryTest"/>
+
+<class name="com.opencart.tests.admin.AdminLoginTest"/>
+
+<class name="com.opencart.tests.admin.AdminOrderTest"/>	            
 
         </classes>
 
