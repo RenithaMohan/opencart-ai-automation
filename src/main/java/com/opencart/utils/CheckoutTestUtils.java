@@ -1,6 +1,7 @@
 
 package com.opencart.utils;
 
+import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -12,6 +13,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 
 import com.opencart.models.AddressData;
+import com.opencart.models.CheckoutResult;
 import com.opencart.pages.CheckoutPage;
 import com.opencart.pages.ProductDetailsPage;
 import com.opencart.pages.ShoppingCartPage;
@@ -241,5 +243,42 @@ public final class CheckoutTestUtils {
         historyPage.waitForOrderHistory();
 
         return historyPage;
+    }
+    
+    public static CheckoutResult checkoutWithResult(
+            WebDriver driver) {
+
+        CheckoutPage checkoutPage =
+                openCheckout(
+                    driver,
+                    "iPhone",
+                    1
+                );
+
+        completeBillingAndShipping(
+            checkoutPage,
+            createTestAddress()
+        );
+
+        completeShippingMethod(
+            checkoutPage,
+            "flat.flat"
+        );
+
+        BigDecimal expectedTotal =
+                checkoutPage.getConfirmationGrandTotal();
+
+        completePaymentMethod(
+            checkoutPage,
+            "cod"
+        );
+
+        OrderSuccessPage successPage =
+                checkoutPage.confirmOrder();
+
+        return new CheckoutResult(
+            successPage.isOrderSuccessful(),
+            expectedTotal
+        );
     }
 }

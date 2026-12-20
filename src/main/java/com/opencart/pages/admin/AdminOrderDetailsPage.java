@@ -1,12 +1,18 @@
 
 package com.opencart.pages.admin;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import com.opencart.models.OrderItem;
 import com.opencart.pages.BasePage;
+import com.opencart.utils.PriceUtils;
 import com.opencart.utils.WaitUtils;
 
 public class AdminOrderDetailsPage extends BasePage {
@@ -133,4 +139,108 @@ public class AdminOrderDetailsPage extends BasePage {
             return false;
         });
     }
+    
+
+private final By adminOrderProductTable =
+    By.xpath(
+        "//*[@id='content']//table"
+        + "[.//thead//*[normalize-space()='Product']]"
+        + "[.//thead//*[normalize-space()='Quantity']]"
+    );
+
+public List<OrderItem> getOrderItems() {
+
+    WebElement table =
+        waitForElementVisible(
+            adminOrderProductTable
+        );
+
+    List<OrderItem> items =
+        new ArrayList<>();
+
+    for (WebElement row :
+            table.findElements(
+                By.cssSelector("tbody tr")
+            )) {
+
+        List<WebElement> cells =
+            row.findElements(By.tagName("td"));
+
+        if (cells.size() < 5) {
+            continue;
+        }
+
+        items.add(
+            new OrderItem(
+
+                cells.get(0)
+                    .getText()
+                    .trim(),
+
+                Integer.parseInt(
+                    cells.get(2)
+                        .getText()
+                        .trim()
+                ),
+
+                PriceUtils.parsePrice(
+                    cells.get(3).getText()
+                ),
+
+                PriceUtils.parsePrice(
+                    cells.get(4).getText()
+                )
+            )
+        );
+    }
+
+    if (items.isEmpty()) {
+
+        throw new IllegalStateException(
+            "Admin order products not found"
+        );
+    }
+
+    return List.copyOf(items);
+}
+
+public BigDecimal getOrderGrandTotal() {
+
+    WebElement table =
+        waitForElementVisible(
+            adminOrderProductTable
+        );
+
+    for (WebElement row :
+            table.findElements(
+                By.cssSelector("tbody tr, tfoot tr")
+            )) {
+
+        List<WebElement> cells =
+            row.findElements(By.tagName("td"));
+
+        if (cells.size() < 2) {
+            continue;
+        }
+
+        String label =
+            cells.get(cells.size() - 2)
+                .getText()
+                .trim();
+
+        if ("Total".equalsIgnoreCase(label)
+                || "Total:".equalsIgnoreCase(label)) {
+
+            return PriceUtils.parsePrice(
+                cells.get(cells.size() - 1)
+                    .getText()
+            );
+        }
+    }
+
+    throw new IllegalStateException(
+        "Admin order total not found"
+    );
+}
+
 }

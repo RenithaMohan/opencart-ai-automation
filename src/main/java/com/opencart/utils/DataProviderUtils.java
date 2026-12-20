@@ -551,4 +551,19 @@ public static Object[][] getAdminCategoryData() {
 }
 
 
+@DataProvider(
+    name = "e2eData",
+    parallel = false
+)
+public static Object[][] getE2EData() {
+
+    return ExcelUtils.getEnabledTestData(
+
+        TEST_DATA_FILE,
+
+        "E2EData"
+    );
+}
+
+
 }

@@ -2,19 +2,21 @@
 
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="OpenCart Checkout Suite"
+<suite name="OpenCart End To End Suite"
        parallel="none">
 
-    <test name="Checkout Tests">
+    <test name="Business Workflow Tests">
 
         <groups>
             <run>
-                <include name="checkout"/>
+                <include name="e2e"/>
             </run>
         </groups>
 
         <classes>
-            <class name="com.opencart.tests.CheckoutTest"/>
+
+            <class name="com.opencart.tests.e2e.EndToEndTest"/>
+
         </classes>
 
     </test>

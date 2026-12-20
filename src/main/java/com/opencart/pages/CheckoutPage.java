@@ -720,4 +720,46 @@ public void continueGuestCheckout() {
     clickElement(By.id("button-guest"));
 }
 
+public BigDecimal getConfirmationGrandTotal() {
+
+    By totalRows = By.cssSelector(
+        "#collapse-checkout-confirm "
+        + "table tfoot tr"
+    );
+
+    return WaitUtils.getWait(driver).until(currentDriver -> {
+
+        for (WebElement row :
+                currentDriver.findElements(totalRows)) {
+
+            if (!row.isDisplayed()) {
+                continue;
+            }
+
+            var cells =
+                row.findElements(By.tagName("td"));
+
+            if (cells.size() < 2) {
+                continue;
+            }
+
+            String label =
+                cells.get(cells.size() - 2)
+                    .getText()
+                    .trim();
+
+            if ("Total:".equalsIgnoreCase(label)
+                    || "Total".equalsIgnoreCase(label)) {
+
+                return PriceUtils.parsePrice(
+                    cells.get(cells.size() - 1)
+                        .getText()
+                );
+            }
+        }
+
+        return null;
+    });
+}
+
 }

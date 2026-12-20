@@ -5,10 +5,12 @@ import java.math.BigDecimal;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
 import com.opencart.models.ProductData;
 import com.opencart.pages.BasePage;
+import com.opencart.utils.WaitUtils;
 
 public class AdminProductFormPage extends BasePage {
 
@@ -177,4 +179,77 @@ public class AdminProductFormPage extends BasePage {
 
         return getElementText(error);
     }
+    
+    public void selectDefaultStore() {
+
+        clickElement(linksTab);
+
+        By defaultStore =
+            By.cssSelector(
+                "#tab-links "
+                + "input[name='product_store[]']"
+                + "[value='0']"
+            );
+
+        WebElement checkbox =
+            WaitUtils.waitForClickable(driver, defaultStore);
+
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    public void assignCategory(String categoryName) {
+
+        clickElement(linksTab);
+
+        By categoryInput =
+            By.id("input-category");
+
+        enterText(
+            categoryInput,
+            categoryName
+        );
+
+        By suggestions =
+            By.cssSelector(
+                "#input-category + ul.dropdown-menu a"
+            );
+
+        WebElement category =
+            WaitUtils.getWait(driver).until(currentDriver ->
+
+                currentDriver.findElements(suggestions).stream()
+
+                    .filter(element -> element.isDisplayed())
+
+                    .filter(element ->
+                        element.getText()
+                            .trim()
+                            .equals(categoryName)
+                    )
+
+                    .findFirst()
+                    .orElse(null)
+            );
+
+        category.click();
+
+        By selectedCategories =
+            By.cssSelector(
+                "#product-category > div"
+            );
+
+        WaitUtils.getWait(driver).until(currentDriver ->
+
+            currentDriver.findElements(selectedCategories).stream()
+
+                .anyMatch(element ->
+                    element.getText()
+                        .trim()
+                        .equals(categoryName)
+                )
+        );
+    }
+    
 }

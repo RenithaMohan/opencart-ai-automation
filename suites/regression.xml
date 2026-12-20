@@ -60,6 +60,9 @@
 
 <class name="com.opencart.tests.admin.AdminOrderTest"/>
 
+<class name="com.opencart.tests.e2e.EndToEndTest"/>
+
+
         </classes>
 
     </test>

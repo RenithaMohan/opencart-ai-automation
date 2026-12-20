@@ -156,4 +156,50 @@ public class OrderHistoryPage extends BasePage {
             return null;
         });
     }
+    
+    public OrderDetailsPage openOrderDetails(String orderId) {
+
+        WebElement matchedRow =
+            WaitUtils.getWait(driver).until(currentDriver -> {
+
+                for (WebElement row :
+                        currentDriver.findElements(orderRows)) {
+
+                    var cells =
+                        row.findElements(By.tagName("td"));
+
+                    if (cells.isEmpty()) {
+                        continue;
+                    }
+
+                    String actualId =
+                        cells.get(0)
+                            .getText()
+                            .trim()
+                            .replace("#", "");
+
+                    if (actualId.equals(orderId)) {
+                        return row;
+                    }
+                }
+
+                return null;
+            });
+
+        matchedRow.findElement(
+            By.cssSelector("a[href*='account/order/info']")
+        ).click();
+
+        WaitUtils.waitForUrlContains(
+            driver,
+            "account/order/info"
+        );
+
+        return new OrderDetailsPage(driver);
+    }
+    
+    public boolean containsOrder(String orderId) {
+
+        return getOrderIds().contains(orderId);
+    }
 }

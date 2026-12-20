@@ -499,4 +499,94 @@ public void verifyAdminCategoryData(
 }
 
 
+
+@Test(
+    groups = {"framework", "regression"},
+    dataProvider = "e2eData",
+    dataProviderClass =
+        DataProviderUtils.class
+)
+public void verifyE2EData(
+        Map<String, String> data) {
+
+    Assert.assertFalse(
+        data.get("TestCaseID").isBlank()
+    );
+
+    String scenario =
+        data.get("Scenario");
+
+    Assert.assertTrue(
+
+        java.util.Set.of(
+
+            "PURCHASE",
+            "WISHLIST_PURCHASE",
+            "MULTIPLE_QUANTITY",
+            "MULTIPLE_PRODUCTS",
+            "ADMIN_PRODUCT_PURCHASE",
+            "PRICE_UPDATE",
+            "ADMIN_ORDER_VALIDATION",
+            "ORDER_STATUS_UPDATE",
+            "ORDER_PERSISTENCE",
+            "CUSTOMER_ISOLATION"
+
+        ).contains(scenario)
+    );
+
+    Assert.assertTrue(
+
+        Integer.parseInt(
+            data.get("Quantity")
+        ) > 0
+    );
+
+    boolean dynamicProduct =
+        "ADMIN_PRODUCT_PURCHASE".equals(scenario)
+        || "PRICE_UPDATE".equals(scenario);
+
+    if (dynamicProduct) {
+
+        Assert.assertTrue(
+
+            new java.math.BigDecimal(
+                data.get("ExpectedPrice")
+            ).signum() > 0
+        );
+
+    } else {
+
+        Assert.assertFalse(
+            data.get("ProductName").isBlank()
+        );
+    }
+
+    if ("MULTIPLE_PRODUCTS".equals(scenario)) {
+
+        Assert.assertFalse(
+            data.get("SecondProduct").isBlank()
+        );
+
+        Assert.assertNotEquals(
+
+            data.get("ProductName"),
+
+            data.get("SecondProduct")
+        );
+    }
+
+    if ("ORDER_STATUS_UPDATE".equals(scenario)) {
+
+        Assert.assertFalse(
+            data.get("TargetStatus").isBlank()
+        );
+    }
+
+    Assert.assertEquals(
+        data.get("RunMode"),
+        "Y"
+    );
+}
+
+
 }
