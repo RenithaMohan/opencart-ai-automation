@@ -1,7 +1,5 @@
 package com.opencart.base;
 
-import java.time.Duration;
-
 import org.openqa.selenium.WebDriver;
 
 import org.testng.annotations.BeforeMethod;
@@ -9,45 +7,46 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Optional;
 
-import com.opencart.factory.DriverFactory;
 import com.opencart.utils.ConfigReader;
 
 public class BaseTest {
 
-    @Parameters("browser")
-    @BeforeMethod(alwaysRun = true)
-    public void setup(@Optional("") String browser) {
-
-        if (browser.isBlank()) {
-
-            browser =
-                ConfigReader.getProperty("browser");
-        }
-
-        DriverFactory.initDriver(browser);
-
-        getDriver().manage().timeouts()
-            .pageLoadTimeout(
-                Duration.ofSeconds(
-                    ConfigReader.getIntProperty(
-                        "pageLoadTimeout"
-                    )
-                )
-            );
-
-        getDriver().get(
-            ConfigReader.getProperty("baseUrl")
-        );
-    }
+    private static final ThreadLocal<WebDriver> DRIVER =
+            new ThreadLocal<>();
 
     protected WebDriver getDriver() {
+        return DRIVER.get();
+    }
 
-        return DriverFactory.getDriver();
+    @BeforeMethod(alwaysRun = true)
+    @Parameters("browser")
+    public void setUp(
+            @Optional("chrome") String browser) {
+
+        WebDriver webDriver =
+                BrowserFactory.createDriver(browser);
+
+        DRIVER.set(webDriver);
+
+        webDriver.manage().window().maximize();
+
+        String baseUrl =
+                ConfigReader.getProperty("baseUrl");
+
+        webDriver.get(baseUrl);
     }
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
 
-        DriverFactory.quitDriver();
+        WebDriver webDriver = DRIVER.get();
+
+        if (webDriver != null) {
+            try {
+                webDriver.quit();
+            } finally {
+                DRIVER.remove();
+            }
+        }
     }
 }
