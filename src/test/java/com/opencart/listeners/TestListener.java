@@ -1,52 +1,68 @@
 
 package com.opencart.listeners;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.MediaEntityBuilder;
 import com.opencart.base.BaseTest;
+import com.opencart.utils.ExtentReportManager;
 import com.opencart.utils.ScreenshotUtils;
 
 public class TestListener implements ITestListener {
 
+    private static ExtentReports extent =
+            ExtentReportManager.getInstance();
+
+    private static final ThreadLocal<ExtentTest> extentTest =
+            new ThreadLocal<>();
+
+    private static final Map<String, ExtentTest> testMap =
+            new HashMap<>();
+
     @Override
     public void onStart(ITestContext context) {
-
-        System.out.println(
-                "====================================");
-
-        System.out.println(
-                "TEST STARTED: " + context.getName());
-
-        System.out.println(
-                "====================================");
+        System.out.println("Test execution started: "
+                + context.getName());
     }
 
     @Override
     public void onTestStart(ITestResult result) {
 
-        System.out.println(
-                "TEST STARTED: " + result.getName());
+        String testName = result.getMethod().getMethodName();
+
+        ExtentTest test = extent.createTest(testName);
+
+        test.assignCategory(
+                result.getMethod().getGroups());
+
+        test.info("Test execution started");
+
+        extentTest.set(test);
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
 
-        System.out.println(
-                "TEST PASSED: " + result.getName());
+        getTest().log(Status.PASS,
+                "Test passed successfully");
+
+        getTest().info("Test execution completed");
     }
 
+    @Override
+    public void onTestFailure(ITestResult result) {
 
-@Override
-public void onTestFailure(ITestResult result) {
-
-    System.out.println(
-            "TEST FAILED: " + result.getName());
-
-    System.out.println(
-            "Failure reason: " +
-            result.getThrowable());
+        getTest().log(Status.FAIL,
+                "Test failed: " + result.getThrowable());
+        
 
     Object testInstance =
             result.getInstance();
@@ -60,6 +76,13 @@ public void onTestFailure(ITestResult result) {
                 ScreenshotUtils.captureScreenshot(
                         baseTest.getDriver(),
                         result.getName());
+        
+        getTest().fail(
+                "Test failed. Screenshot attached.",
+                MediaEntityBuilder.createScreenCaptureFromPath(
+                        screenshotPath
+                ).build()
+        );
 
         if (screenshotPath != null) {
 
@@ -68,38 +91,32 @@ public void onTestFailure(ITestResult result) {
                     screenshotPath);
         }
     }
-}
+
+
+
+        // Keep your Day 24 screenshot capture logic here.
+        // Attach the screenshot to this ExtentTest entry.
+    }
 
     @Override
     public void onTestSkipped(ITestResult result) {
 
-        System.out.println(
-                "TEST SKIPPED: " + result.getName());
+        getTest().log(Status.SKIP,
+                "Test skipped: " + result.getThrowable());
     }
 
     @Override
     public void onFinish(ITestContext context) {
 
-        System.out.println(
-                "====================================");
+        ExtentReportManager.flushReport();
 
-        System.out.println(
-                "TEST EXECUTION FINISHED: " +
-                context.getName());
+        extentTest.remove();
 
-        System.out.println(
-                "Passed: " +
-                context.getPassedTests().size());
+        System.out.println("Test execution completed: "
+                + context.getName());
+    }
 
-        System.out.println(
-                "Failed: " +
-                context.getFailedTests().size());
-
-        System.out.println(
-                "Skipped: " +
-                context.getSkippedTests().size());
-
-        System.out.println(
-                "====================================");
+    private ExtentTest getTest() {
+        return extentTest.get();
     }
 }

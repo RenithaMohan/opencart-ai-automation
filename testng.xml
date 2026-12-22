@@ -5,6 +5,11 @@
 
 <suite name="OpenCart Automation Suite"
        parallel="none">
+       
+       <listeners>
+        <listener class-name=
+            "com.opencart.listeners.TestListener"/>
+    </listeners>
 
     <test name="All Automation Tests">
 

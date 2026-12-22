@@ -10,7 +10,10 @@ import org.testng.annotations.Optional;
 import com.opencart.utils.ConfigReader;
 
 public class BaseTest {
+	
+	//  private static final Logger logger =LogManager.getLogger(BaseTest.class);
 
+	//logger.info("message");
     private static final ThreadLocal<WebDriver> DRIVER =
             new ThreadLocal<>();
 
