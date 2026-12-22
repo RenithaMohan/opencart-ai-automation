@@ -8,6 +8,11 @@
        parallel="tests"
        thread-count="3">
 
+    <listeners>
+        <listener class-name=
+            "com.opencart.listeners.TestListener"/>
+    </listeners>
+
     <test name="Chrome Execution">
         <parameter name="browser" value="chrome"/>
 

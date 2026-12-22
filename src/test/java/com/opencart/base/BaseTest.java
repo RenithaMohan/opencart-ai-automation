@@ -14,7 +14,7 @@ public class BaseTest {
     private static final ThreadLocal<WebDriver> DRIVER =
             new ThreadLocal<>();
 
-    protected WebDriver getDriver() {
+    public WebDriver getDriver() {
         return DRIVER.get();
     }
 

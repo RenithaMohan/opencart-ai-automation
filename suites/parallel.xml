@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM
+"https://testng.org/testng-1.0.dtd">
+
+<suite name="OpenCart Parallel Suite"
+       verbose="1"
+       parallel="classes"
+       thread-count="3">
+
+    <test name="Parallel Functional Tests">
+
+        <classes>
+
+            <class name="com.opencart.tests.LoginTest"/>
+
+            <class name="com.opencart.tests.SearchTest"/>
+
+            <class name="com.opencart.tests.ProductDetailsTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>
