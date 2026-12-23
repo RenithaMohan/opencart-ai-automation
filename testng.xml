@@ -9,7 +9,7 @@
        <listeners>
         <listener class-name=
             "com.opencart.listeners.TestListener"/>
-    </listeners>
+    </listeners> 
 
     <test name="All Automation Tests">
 

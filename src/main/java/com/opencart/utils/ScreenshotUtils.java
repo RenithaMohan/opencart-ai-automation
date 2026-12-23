@@ -56,13 +56,18 @@ public final class ScreenshotUtils {
             Files.write(destination, screenshot);
 
             return destination.toAbsolutePath().toString();
+            
+            
 
         } catch (IOException e) {
 
             throw new IllegalStateException(
                 "Unable to save screenshot", e
             );
+            
         }
+        
+        
     }
 
     // Capture screenshot as Base64
