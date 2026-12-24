@@ -38,4 +38,6 @@ public class OllamaConnectionTest {
 
         logger.info("Ollama connection test completed");
     }
+    
+    
 }
