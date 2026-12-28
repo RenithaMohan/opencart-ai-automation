@@ -4,6 +4,9 @@ package com.opencart.listeners;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -16,7 +19,16 @@ import com.opencart.base.BaseTest;
 import com.opencart.utils.ExtentReportManager;
 import com.opencart.utils.ScreenshotUtils;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
+import com.opencart.ai.failure.AIFailureAnalysisService;
+import com.opencart.ai.failure.AIFailureReportWriter;
+
 public class TestListener implements ITestListener {
+	
+	private static final Logger logger =
+	        LogManager.getLogger(TestListener.class);
 
     private static ExtentReports extent =
             ExtentReportManager.getInstance();
@@ -59,6 +71,8 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
+    	
+    	System.out.println(">>> TestListener onTestFailure triggered");
 
         getTest().log(Status.FAIL,
                 "Test failed: " + result.getThrowable());
@@ -91,7 +105,7 @@ public class TestListener implements ITestListener {
                     screenshotPath);
         }
     }
-
+    analyseFailureWithAI(result);
 
 
         // Keep your Day 24 screenshot capture logic here.
@@ -119,4 +133,115 @@ public class TestListener implements ITestListener {
     private ExtentTest getTest() {
         return extentTest.get();
     }
+    
+    
+
+private String getStackTrace(Throwable throwable) {
+
+    if (throwable == null) {
+        return "No exception details available";
+    }
+
+    StringWriter stringWriter = new StringWriter();
+
+    PrintWriter printWriter =
+            new PrintWriter(stringWriter);
+
+    throwable.printStackTrace(printWriter);
+
+    printWriter.flush();
+
+    String stackTrace = stringWriter.toString();
+
+    // Avoid sending an excessively large stack trace
+    int maxLength = 8000;
+
+    if (stackTrace.length() > maxLength) {
+        stackTrace = stackTrace.substring(0, maxLength);
+    }
+
+    return stackTrace;
+}
+
+
+
+private void analyseFailureWithAI(ITestResult result) {
+	
+	System.out.println(">>> AI failure analysis method started");
+
+    try {
+
+        Throwable throwable = result.getThrowable();
+
+        if (throwable == null) {
+            logger.warn(
+                    "No throwable available for AI analysis");
+            return;
+        }
+
+        String testName = result.getName();
+
+        String testClass =
+                result.getTestClass()
+                      .getName();
+
+        String exceptionName =
+                throwable.getClass().getSimpleName();
+
+        String errorMessage =
+                throwable.getMessage();
+
+        if (errorMessage == null) {
+            errorMessage = "No error message available";
+        }
+
+        String stackTrace = getStackTrace(throwable);
+
+        // Do not invent log content.
+        // Replace this with your actual sanitized log
+        // collection if your framework provides it.
+        String executionLogs =
+                "Review the corresponding Log4j2 execution log.";
+
+        AIFailureAnalysisService service =
+                new AIFailureAnalysisService();
+
+        String analysis = service.analyseFailure(
+                testName,
+                testClass,
+                exceptionName,
+                errorMessage,
+                stackTrace,
+                executionLogs
+        );
+
+        var reportFile =
+                AIFailureReportWriter.saveReport(
+                        testName,
+                        analysis
+                );
+
+        logger.info(
+                "AI failure analysis saved at: "
+                + reportFile.toAbsolutePath()
+        );
+
+        System.out.println(
+                "\n========== AI FAILURE ANALYSIS ==========");
+
+        System.out.println(analysis);
+
+        System.out.println(
+                "==========================================");
+
+    } catch (Exception e) {
+
+        // AI failure must not hide the original test failure
+        logger.error(
+                "AI failure analysis could not be completed",
+                e
+        );
+    }
+}
+
 }
